@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "nome": "Fone de Ouvido Sem Fio Bluetooth",
+    "preco": 199.90,
+    "tem_desconto": true,
+    "em_estoque": true
+  },
+  {
+    "id": 2,
+    "nome": "Teclado Mecânico Compacto",
+    "preco": 349.00,
+    "tem_desconto": false,
+    "em_estoque": true
+  },
+  {
+    "id": 3,
+    "nome": "Mouse Gamer RGB",
+    "preco": 129.50,
+    "tem_desconto": true,
+    "em_estoque": false
+  },
+  {
+    "id": 4,
+    "nome": "Monitor Full HD 24 Polegadas",
+    "preco": 899.00,
+    "tem_desconto": false,
+    "em_estoque": true
+  },
+  {
+    "id": 5,
+    "nome": "Webcam Full HD 1080p",
+    "preco": 229.90,
+    "tem_desconto": true,
+    "em_estoque": true
+  },
+  {
+    "id": 6,
+    "nome": "Hub USB-C 7 em 1",
+    "preco": 149.00,
+    "em_desconto": false,
+    "em_estoque": true
+  },
+  {
+    "id": 7,
+    "nome": "Cadeira Ergonômica de Escritório",
+    "preco": 1199.00,
+    "em_desconto": true,
+    "em_estoque": true
+  },
+  {
+    "id": 8,
+    "nome": "SSD NVMe 1TB",
+    "preco": 459.90,
+    "em_desconto": true,
+    "em_estoque": false
+  },
+  {
+    "id": 9,
+    "nome": "Luminária de Mesa LED Articulada",
+    "preco": 115.00,
+    "em_desconto": false,
+    "em_estoque": true
+  },
+  {
+    "id": 10,
+    "nome": "Microfone Condensador USB",
+    "preco": 279.00,
+    "em_desconto": false,
+    "em_estoque": false
+  }
+]
