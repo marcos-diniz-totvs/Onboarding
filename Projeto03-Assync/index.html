@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokédex</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="title">
+        <h1 class="brand-title">Pokémon Pokédex</h1>
+        <h2>by Marcos Diniz</h2>
+        <p class="brand-subtitle">(uso educativo sem fins lucrativos)</p>
+    </div>
+    <div class="viewport-wrapper">
+        <section class="pokedex" aria-label="Pokédex Clássica">
+            <!-- Cabeçalho com lente azul, LEDs clássicos e identificação -->
+            <header class="pokedex-top-bar">
+                <div class="indicators-group">
+                    <div class="lens-housing" title="Lente Óptica da Pokédex">
+                        <div class="lens-glass"></div>
+                    </div>
+
+                    <div class="mini-leds" aria-hidden="true">
+                        <span class="led led-red"></span>
+                        <span class="led led-yellow"></span>
+                        <span class="led led-green"></span>
+                    </div>
+                </div>
+            </header>
+            <div class="search-bar-panel">
+                <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" class="pokemon-search-input" aria-label="Buscar Pokémon por número ou nome"
+                        placeholder="Digite o número ou nome do pokemon. Ex: bulbasaur ou #0001 ou apenas 1" />
+                </div>
+                <button type="button" class="decorative-btn" id="search-btn">Buscar</button>
+            </div>
+
+            <!-- Moldura interna da tela principal -->
+            <div class="screen-bezel">
+                <div class="bezel-header" aria-hidden="true">
+                    <div class="bezel-dots">
+                        <span class="bezel-dot"></span>
+                        <span class="bezel-dot"></span>
+                    </div>
+                    <div class="speaker-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <!-- Tela horizontal com dados estáticos de exemplo (#0001 Bulbasaur) -->
+                <div class="pokedex-display">
+                    <!-- Coluna esquerda: ilustração, identificação e tipos -->
+                    <div class="pokemon-showcase">
+                        <div class="showcase-top">
+                            <span class="dex-number">#0001</span>
+                        </div>
+
+                        <div class="sprite-circle" aria-label="Ilustração de Bulbasaur">
+                            <img id="pokemon-preview">
+                        </div>
+
+                        <div>
+                            <h2 class="pokemon-name">Bulbasaur</h2>
+                            <div class="types-row">
+                                <span class="type-badge type-grass" id="type1">Grama</span>
+                                <span class="type-badge type-poison" id="type2">Venenoso</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna direita: medidas, habilidades e estatísticas base -->
+                    <div class="pokemon-details">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <span class="info-label">Altura</span>
+                                <span class="info-value">0,7 m</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-label">Peso</span>
+                                <span class="info-value">6,9 kg</span>
+                            </div>
+                        </div>
+
+                        <div class="stats-card">
+                            <div class="stats-header">
+                                <span class="info-label">Estatísticas Base</span>
+                                <span class="stats-scale">Referência visual: 100</span>
+                            </div>
+
+                            <div class="stat-row">
+                                <span class="stat-name">HP</span>
+                                <div class="stat-track">
+                                    <div class="stat-fill stat-hp"></div>
+                                </div>
+                                <span class="stat-num">45</span>
+                            </div>
+
+                            <div class="stat-row">
+                                <span class="stat-name">Ataque</span>
+                                <div class="stat-track">
+                                    <div class="stat-fill stat-atk"></div>
+                                </div>
+                                <span class="stat-num">49</span>
+                            </div>
+
+                            <div class="stat-row">
+                                <span class="stat-name">Defesa</span>
+                                <div class="stat-track">
+                                    <div class="stat-fill stat-def"></div>
+                                </div>
+                                <span class="stat-num">49</span>
+                            </div>
+
+                            <div class="stat-row">
+                                <span class="stat-name">Velocidade</span>
+                                <div class="stat-track">
+                                    <div class="stat-fill stat-spd"></div>
+                                </div>
+                                <span class="stat-num">45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pokedex-error">
+                    <div class="sprite-circle" aria-label="Ilustração de Bulbasaur">
+                        <img src="assets/piplup-error-img.png" id="img-error">
+                    </div>
+                    <h2>Ops! Nenhum Pokémon encontrado.</h2>
+                    <p>Verifique o nome do Pokemón ou insira um ID válido.</p>
+                </div>
+            </div>
+
+            <!-- Rodapé com botões decorativos clássicos -->
+            <footer class="pokedex-controls">
+                <div class="control-buttons-group">
+                    <button type="button" class="classic-btn" id="previous-btn">◀ Anterior</button>
+                    <button type="button" class="classic-btn" id="next-btn">Próximo ▶</button>
+                </div>
+            </footer>
+        </section>
+    </div>
+    <script src="src/script.js" type="module"></script>
+</body>
+
+</html>
