@@ -1,0 +1,45 @@
+{
+  "produtos": [
+    {
+      "id": "1",
+      "codigo": "PRD001",
+      "descricao": "Arroz tipo 1 5kg",
+      "categoria": "Alimentos",
+      "preco": 25.9,
+      "estoque": 40
+    },
+    {
+      "id": "2",
+      "codigo": "PRD002",
+      "descricao": "Feijão carioca 1kg",
+      "categoria": "Alimentos",
+      "preco": 8.49,
+      "estoque": 0
+    },
+    {
+      "id": "3",
+      "codigo": "PRD003",
+      "descricao": "Refrigerante cola 2L",
+      "categoria": "Bebidas",
+      "preco": 9.99,
+      "estoque": 25
+    },
+    {
+      "id": "4",
+      "codigo": "PRD004",
+      "descricao": "Detergente neutro 500ml",
+      "categoria": "Limpeza",
+      "preco": 2.79,
+      "estoque": 60
+    },
+    {
+      "id": "5",
+      "codigo": "PRD005",
+      "descricao": "Sabonete 90g",
+      "categoria": "Higiene",
+      "preco": 1.99,
+      "estoque": 12
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
