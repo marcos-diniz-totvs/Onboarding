@@ -43,7 +43,7 @@
                         </tr>
                     </thead>
                     <tbody id="tabela-produtos">
-                        <tr>
+                        <tr hidden>
                             <!-- Produto de exemplo, ao carregar o json deve ser substituído -->
                             <td>PRD001</td>
                             <td>Teclado Mecânico</td>
@@ -71,6 +71,9 @@
                         </tr>
                     </tbody>
                 </table>
+                <div id="empty-state" class="empty-state">
+                    <p class="empty-state__title">Nenhum produto encontrado.</p>
+                </div>
             </div>
         </section>
     </main>

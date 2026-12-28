@@ -15,6 +15,7 @@ const errorDiv = document.getElementsByClassName("modal-error")[0];
 const confirmPopUp = document.getElementById("modal-confirm");
 const btnConfirm = document.getElementsByClassName("action-btn action-btn--confirm")[0];
 const btnCancel = document.getElementsByClassName("action-btn action-btn--cancel")[0];
+const emptyState = document.getElementById("empty-state");
 
 // array de produtos e flags
 let list;
@@ -63,15 +64,20 @@ searchBar.addEventListener("input", searchList);
 async function fetchList() {
     try {
         const res = await fetch("http://localhost:3000/produtos");
-        if (!res.ok) 
-            throw new Error(`Erro HTTP: ${res.status} - ${res.body}`);
-
+        if (!res.ok) {
+            const textoErro = await res.text();
+            throw new Error(`Erro HTTP: ${res.status} - ${textoErro}`);
+        }
         const data = await res.json();
         list = data;
         updateList(list);
         return data;
     } catch (erro) {
-        console.error("Falha na requisição:", erro);
+        if (erro instanceof TypeError) {
+            console.error("Servidor indisponível ou falha de rede (json-server desligado?).");
+        } else {
+            console.error("Falha na requisição:", erro);
+        }
     }
 }
 
@@ -130,6 +136,8 @@ function updateList(list) {
         // btn.addEventListener("click", () => deleteProduct(btn.id));
         btn.addEventListener("click", () => showConfirm(btn.id));
     }
+
+    emptyState.style.display = list.length > 0 ? "none" : "flex";
 }
 
 function addProduct() {
@@ -141,18 +149,6 @@ function addProduct() {
         preco: Number(popUpFields[2].value.trim()),
         estoque: popUpFields[3].value.trim()
     }
-
-    // // se algum dos campos estiver vazio, retorna e não adiciona ao array
-    // if (Object.values(newProduct).some(valor => valor === null
-    //     || valor === undefined || String(valor).trim() === "")
-    //     || newProduct.preco <= 0 || newProduct.estoque < 0) return;
-
-    // // se o produto a ser adicionado tiver o mesmo código que algum produto na lista
-    // // exibe mensagem de erro e não continua
-    // if (list.some(product => product.id == newProduct.id)) {
-
-    //     return;
-    // }
 
     if (!validateFields(newProduct)) return;
 
