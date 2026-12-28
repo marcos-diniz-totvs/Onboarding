@@ -12,6 +12,11 @@
   --danger-border: #5c262d;
   --danger-hover-bg: #3a1b20;
   --danger-hover-border: #7f1d1d;
+  --success: #4ade80;
+  --success-bg: #132a1c;
+  --success-border: #245738;
+  --success-hover-bg: #193825;
+  --success-hover-border: #166534;
   --row-hover: #1d2a38;
   --radius: 10px;
 }
@@ -227,15 +232,38 @@ body {
   color: var(--primary);
 }
 
-.action-btn--delete {
+.action-btn--delete, .action-btn--cancel {
   color: var(--danger);
   border-color: var(--danger-border);
   background: var(--danger-bg);
 }
 
-.action-btn--delete:hover {
+.action-btn--delete:hover, .action-btn--cancel:hover {
   background: var(--danger-hover-bg);
   border-color: var(--danger-hover-border);
+}
+
+.action-btn--cancel {
+  width: 3rem;
+  height: 3rem;
+}
+
+.action-btn--cancel svg, .action-btn--confirm svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.action-btn--confirm {
+  width: 3rem;
+  height: 3rem;
+  color: var(--success);
+  border-color: var(--success-border);
+  background: var(--success-bg);
+}
+
+.action-btn--confirm:hover {
+  background: var(--success-hover-bg);
+  border-color: var(--success-hover-border);
 }
 
 /* Modal base */
@@ -267,6 +295,45 @@ body {
   gap: 10px;
   padding: 14px 16px;
   background: var(--surface-elevated);
+}
+
+.modal-confirm {
+  display: flex;
+  padding: 20px;
+  border: none;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.modal-confirm h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.modal-confirm p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.modal-confirm-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
 }
 
 .modal-header {
@@ -313,11 +380,31 @@ body {
   border-color: var(--primary);
 }
 
+.input-error {
+  outline: 2px solid rgba(246, 59, 59, 0.28);
+  border-color: var(--danger);
+}
+
 .modal-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
+.modal-error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+#error-message {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--danger);
+}
+
+
 
 .btn {
   height: 36px;

@@ -11,24 +11,24 @@
         <section class="card" aria-label="Gerenciamento de produtos">
             <header class="toolbar">
                 <button type="button" class="icon-btn" id="btn-filtro" title="Filtro" aria-label="Abrir filtros">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 5h18l-7 8v6l-4 2v-8L3 5z" />
-                        </svg>
-                    </button>
-                    <label class="search-box" for="pesquisa-produto">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="m20 20-3.5-3.5" />
-                        </svg>
-                        <input type="search" id="pesquisa-produto" name="pesquisa" placeholder="pesquisar produto..."
-                            autocomplete="off" />
-                    </label>
-                    <button type="button" class="icon-btn icon-btn--primary" id="btn-adicionar"
-                        title="Adicionar produto" aria-label="Adicionar produto">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 5v14M5 12h14" />
-                        </svg>
-                    </button>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 5h18l-7 8v6l-4 2v-8L3 5z" />
+                    </svg>
+                </button>
+                <label class="search-box" for="pesquisa-produto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input type="search" id="pesquisa-produto" name="pesquisa" placeholder="pesquisar produto..."
+                        autocomplete="off" />
+                </label>
+                <button type="button" class="icon-btn icon-btn--primary" id="btn-adicionar" title="Adicionar produto"
+                    aria-label="Adicionar produto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </button>
             </header>
             <div class="table-wrapper">
                 <table class="products-table">
@@ -76,7 +76,7 @@
     </main>
     <!-- Estrutura base do pop-up de adicionar/editar produto -->
     <dialog id="modal-produto" class="modal">
-        <form method="dialog" class="modal-card">
+        <form class="modal-card">
             <div class="modal-header">
                 <h2 id="modal-titulo">Produto</h2>
                 <button type="reset" class="icon-btn" aria-label="Fechar">✕</button>
@@ -110,13 +110,44 @@
                         <input type="number" name="estoque" min="0" placeholder="0" required />
                     </label>
                 </div>
+                <div class="modal-error">
+                    <h3 id="error-message">Já existe um produto com esse código</h3>
+                </div>
             </div>
-
             <div class="modal-footer">
                 <button type="reset" class="btn btn-secondary">Cancelar</button>
                 <button type="submit" class="btn btn-primary" id="btn-send">Salvar</button>
             </div>
         </form>
+    </dialog>
+    <dialog id="modal-confirm" class="modal" aria-labelledby="modal-confirm-title">
+        <div class="modal-confirm">
+            <div class="modal-confirm-header">
+                <h2 id="modal-confirm-title">Tem certeza que deseja excluir?</h2>
+                <p class="modal-description">Essa ação não poderá ser desfeita.</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="cancel-button" class="action-btn action-btn--cancel" aria-label="Cancelar exclusão"
+                    title="Cancelar">
+                    <!-- SVG X -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+                <button type="button" id="confirm-button" class="action-btn action-btn--confirm" aria-label="Confirmar exclusão"
+                    title="Confirmar">
+                    <!-- SVG Check -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
     </dialog>
     <script src="app.js"></script>
 </body>
