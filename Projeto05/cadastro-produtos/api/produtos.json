@@ -39,6 +39,14 @@
       "categoria": "Higiene",
       "preco": 1.99,
       "estoque": 12
+    },
+    {
+      "id": "TyGYh8rtgXg",
+      "codigo": "PRD010",
+      "descricao": "Gilette",
+      "categoria": "Higiene",
+      "preco": 25.9,
+      "estoque": 10
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
