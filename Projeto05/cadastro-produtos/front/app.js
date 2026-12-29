@@ -18,9 +18,10 @@ const btnCancel = document.getElementsByClassName("action-btn action-btn--cancel
 const emptyState = document.getElementById("empty-state");
 
 // array de produtos e flags
-let list;
+let list = [];
 let editing = false;
 let editID;
+let deleteID;
 
 fetchList();
 errorDiv.style.display = "none";
@@ -33,9 +34,9 @@ btnAdd.addEventListener("click", () => {
     // pega o codigo do ultimo elemento da lista,
     // recorta a parte numerica e soma +1
     // e adiciona na "recomendação" de código do novo produto
-    popUpFields[0].value = list.at(-1).codigo.replace(/\d+$/, (numero) => {
-        const proximo = Number(numero) + 1;
-        return String(proximo).padStart(numero.length, '0');
+    popUpFields[0].value = list.at(-1).codigo.replace(/\d+$/, (number) => {
+        const next = Number(number) + 1;
+        return String(next).padStart(number.length, '0');
     });
     popUp.showModal();
     popUpTitle.textContent = "ADICIONAR PRODUTO";
@@ -147,12 +148,13 @@ function addProduct() {
         descricao: popUpFields[1].value.trim(),
         categoria: popUpSelect.value.trim(),
         preco: Number(popUpFields[2].value.trim()),
-        estoque: popUpFields[3].value.trim()
+        estoque: Number(popUpFields[3].value.trim())
     }
 
     if (!validateFields(newProduct)) return;
 
-    list.push(newProduct)
+    list.push(newProduct);
+    searchBar.value = "";
     updateList(list);
     popUp.close();
 }
@@ -189,7 +191,7 @@ function editProduct(id) {
         productToEdit.descricao = popUpFields[1].value.trim();
         productToEdit.categoria = popUpSelect.value.trim();
         productToEdit.preco = Number(popUpFields[2].value.trim());
-        productToEdit.estoque = popUpFields[3].value.trim();
+        productToEdit.estoque = Number(popUpFields[3].value.trim());
     } else {
         return;
     }
@@ -214,6 +216,19 @@ function validateFields(productToCheck) {
         product.codigo.trim().toLowerCase() == popUpFields[0].value.trim().toLowerCase()
     );
 
+    for (const field of popUpFields) {
+        // se não tiver nenhum campo invalido anterior, ele checa se tem algum vazio
+        if (!invalidField) {
+            if (field.value === null
+            || field.value === undefined || String(field.value).trim() === "") {
+                hasInvalidField = true;
+                invalidField = field;
+                errorDiv.firstElementChild.textContent = "Campo obrigatório";
+                break;
+            }
+        }
+    }
+
     // validações de campos vazios, negativos, deciamais etc
     // informa o erro com um texto
     if (popUpFields[2].value <= 0 || !Number.isFinite(Number(popUpFields[2].value))) {
@@ -235,18 +250,6 @@ function validateFields(productToCheck) {
         invalidField = popUpFields[0];
         errorDiv.firstElementChild.textContent = "Já existe um produto com este código";
     }
-    for (const field of popUpFields) {
-        // se não tiver nenhum campo invalido anterior, ele checa se tem algum vazio
-        if (!invalidField) {
-            if (field.value === null
-            || field.value === undefined || String(field.value).trim() === "") {
-                hasInvalidField = true;
-                invalidField = field;
-                errorDiv.firstElementChild.textContent = "Campo obrigatório";
-                break;
-            }
-        }
-    }
 
     // se tiver tudo certo, retorna true
     // se não, deixa o campo invalido vermelho e mostra mensagem de erro
@@ -262,7 +265,7 @@ function validateFields(productToCheck) {
 
 function showConfirm(id) {
     confirmPopUp.showModal();
-    editID = list.find(product => {
+    deleteID = list.find(product => {
         return product.id == id.replace(/\D/g, "") ? true : false;
     }).id;
 }
@@ -270,7 +273,7 @@ function showConfirm(id) {
 function deleteProduct() {
     // replace recorta só a parte numerica do id ex: remove1 = 1
     const productToDelete = list.find(product => {
-        return product.id == editID.replace(/\D/g, "") ? true : false;
+        return product.id == deleteID.replace(/\D/g, "") ? true : false;
     });
 
     list = list.filter(product => product !== productToDelete);
