@@ -5,6 +5,7 @@
 ## Iniciar a api no http://localhost:3000/
 
 - `npx json-server cadastro-produtos/api/produtos.json`
+- ou `npm start`
 
 ## Estrutura do projeto
 

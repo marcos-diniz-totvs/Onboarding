@@ -6,7 +6,7 @@
       "descricao": "Arroz tipo 1 5kg",
       "categoria": "Alimentos",
       "preco": 25.9,
-      "estoque": 40
+      "estoque": 35
     },
     {
       "id": "2",
@@ -41,12 +41,12 @@
       "estoque": 12
     },
     {
-      "id": "TyGYh8rtgXg",
-      "codigo": "PRD010",
-      "descricao": "Gilette",
-      "categoria": "Higiene",
-      "preco": 25.9,
-      "estoque": 10
+      "codigo": "PRD006",
+      "descricao": "Café torrado 500g",
+      "categoria": "Alimentos",
+      "preco": 19.9,
+      "estoque": 15,
+      "id": "nD5YoU2Rgg4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

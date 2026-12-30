@@ -95,7 +95,7 @@ function updateList(list) {
 
     for (let i = 0; i < list.length; i++) {
         let linha = document.createElement("tr");
-        let produto = list[i];
+        let product = list[i];
         
         // cria os elementos
         let codigo = document.createElement("td");
@@ -106,11 +106,11 @@ function updateList(list) {
         let actions = productActions.cloneNode(true);
 
         // atribui valor a eles
-        codigo.textContent = produto.codigo;
-        nome.textContent = produto.descricao;
-        categoria.textContent = produto.categoria;
-        preco.textContent = produto.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        estoque.textContent = produto.estoque;
+        codigo.textContent = product.codigo;
+        nome.textContent = product.descricao;
+        categoria.textContent = product.categoria;
+        preco.textContent = product.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        estoque.textContent = product.estoque;
         
         // organiza tudo na tabela
         listElement.appendChild(linha);
@@ -121,21 +121,21 @@ function updateList(list) {
         linha.appendChild(estoque);
         linha.appendChild(actions);
 
-        // coloca o id dos botões de editar/deletar como 1, 2, 3...
         // td.div.button (edit = first child / remove = last child)
-        actions.firstElementChild.firstElementChild.id = `edit${list[i].id}`;
-        actions.firstElementChild.lastElementChild.id = `remove${list[i].id}`;
+        // aqui usei o data-id invés do id, pois se não teriam dois elementos com o mesmo id 
+        actions.firstElementChild.firstElementChild.dataset.id = String(product.id);
+        actions.firstElementChild.lastElementChild.dataset.id = String(product.id);
     }
 
     // adiciona a função de editar e excluir nos botões
     for (let i = 0; i < btnsEdit.length; i++) {
         const btn = btnsEdit[i];
-        btn.addEventListener("click", () => openEdit(btn.id));
+        btn.addEventListener("click", () => openEdit(btn.dataset.id));
     }
     for (let i = 0; i < btnsDelete.length; i++) {
         const btn = btnsDelete[i];
         // btn.addEventListener("click", () => deleteProduct(btn.id));
-        btn.addEventListener("click", () => showConfirm(btn.id));
+        btn.addEventListener("click", () => showConfirm(btn.dataset.id));
     }
 
     emptyState.style.display = list.length > 0 ? "none" : "flex";
@@ -153,17 +153,42 @@ function addProduct() {
 
     if (!validateFields(newProduct)) return;
 
-    list.push(newProduct);
+    postAPI(newProduct);
     searchBar.value = "";
-    updateList(list);
     popUp.close();
 }
 
+async function postAPI(newProduct) {
+    try {
+        const res = await fetch("http://localhost:3000/produtos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newProduct),
+        });
+        if (!res.ok) {
+            const textoErro = await res.text();
+            throw new Error(`Erro HTTP: ${res.status} - ${textoErro}`);
+        }
+        const data = await res.json();
+        list = data;
+        updateList(list);
+        return data;
+    } catch (erro) {
+        if (erro instanceof TypeError) {
+            console.error("Servidor indisponível ou falha de rede (json-server desligado?).");
+        } else {
+            console.error("Falha na requisição:", erro);
+        }
+    }
+}
+
 function openEdit(id) {
-    // replace recorta só a parte numerica do id ex: edit1 = 1
     const productToEdit = list.find(product => {
-        return product.id == id.replace(/\D/g, "") ? true : false;
+        return product.id == id ? true : false;
     });
+
+    console.log(productToEdit);
+    
 
     popUpFields[0].value = productToEdit.codigo;
     popUpFields[1].value = productToEdit.descricao;
@@ -183,7 +208,7 @@ function openEdit(id) {
 
 function editProduct(id) {
     const productToEdit = list.find(product => {
-        return product.id == id.replace(/\D/g, "") ? true : false;
+        return product.id == id ? true : false;
     });
 
     if(validateFields(productToEdit)) {
@@ -192,12 +217,34 @@ function editProduct(id) {
         productToEdit.categoria = popUpSelect.value.trim();
         productToEdit.preco = Number(popUpFields[2].value.trim());
         productToEdit.estoque = Number(popUpFields[3].value.trim());
-    } else {
-        return;
-    }
 
-    updateList(list);
-    popUp.close();
+        putAPI(productToEdit)
+        popUp.close();
+    }
+}
+
+async function putAPI(product) {
+    try {
+        const res = await fetch(`http://localhost:3000/produtos/${encodeURIComponent(product.id)}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(product),
+        });
+        if (!res.ok) {
+            const textoErro = await res.text();
+            throw new Error(`Erro HTTP: ${res.status} - ${textoErro}`);
+        }
+        const data = await res.json();
+        list = data;
+        updateList(list);
+        return data;
+    } catch (erro) {
+        if (erro instanceof TypeError) {
+            console.error("Servidor indisponível ou falha de rede (json-server desligado?).");
+        } else {
+            console.error("Falha na requisição:", erro);
+        }
+    }
 }
 
 function validateFields(productToCheck) {
@@ -209,6 +256,7 @@ function validateFields(productToCheck) {
         // adiciona a classe de erro depois no return
         field.className = "";
     }
+    
 
     // colocou um codigo de um produto que já existe na lista
     const duplicatedCode = list.some((product) => 
@@ -266,20 +314,35 @@ function validateFields(productToCheck) {
 function showConfirm(id) {
     confirmPopUp.showModal();
     deleteID = list.find(product => {
-        return product.id == id.replace(/\D/g, "") ? true : false;
+        return product.id == id ? true : false;
     }).id;
 }
 
 function deleteProduct() {
-    // replace recorta só a parte numerica do id ex: remove1 = 1
-    const productToDelete = list.find(product => {
-        return product.id == deleteID.replace(/\D/g, "") ? true : false;
-    });
-
-    list = list.filter(product => product !== productToDelete);
-
-    updateList(list);
+    deleteAPI(deleteID);
     confirmPopUp.close();
+}
+
+async function deleteAPI(id) {
+    try {
+        const res = await fetch(`http://localhost:3000/produtos/${encodeURIComponent(id)}`, {
+            method: "DELETE",
+        });
+        if (!res.ok) {
+            const textoErro = await res.text();
+            throw new Error(`Erro HTTP: ${res.status} - ${textoErro}`);
+        }
+        const data = await res.json();
+        list = data;
+        updateList(list);
+        return data;
+    } catch (erro) {
+        if (erro instanceof TypeError) {
+            console.error("Servidor indisponível ou falha de rede (json-server desligado?).");
+        } else {
+            console.error("Falha na requisição:", erro);
+        }
+    }
 }
 
 function searchList() {
