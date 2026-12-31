@@ -16,12 +16,27 @@ const confirmPopUp = document.getElementById("modal-confirm");
 const btnConfirm = document.getElementsByClassName("action-btn action-btn--confirm")[0];
 const btnCancel = document.getElementsByClassName("action-btn action-btn--cancel")[0];
 const emptyState = document.getElementById("empty-state");
+const total = document.getElementById("total");
+const filterModal = document.getElementById("modal-filtros");
+const filterForm = document.getElementById("form-filtros");
+const filterCategory = document.getElementById("filtro-categoria");
+const sortColumn = document.getElementById("ordenar-coluna");
+const sortDirection = document.getElementById("ordenar-direcao");
+const btnCancelFilters = document.getElementById("btn-cancelar-filtros");
+const btnCloseFilters = document.getElementById("btn-fechar-filtros");
+const btnFilter = document.getElementById("btn-filtro");
 
-// array de produtos e flags
+
+// array de produtos, flags e filtros
 let list = [];
 let editing = false;
 let editID;
 let deleteID;
+let activeFilters = {
+  categoria: "todas",
+  coluna: "codigo",
+  direcao: "asc",
+};
 
 fetchList();
 errorDiv.style.display = "none";
@@ -54,11 +69,37 @@ btnSend.addEventListener("click", (event) => {
 });
 
 btnConfirm.addEventListener("click", deleteProduct);
-btnCancel.addEventListener("click", () => { confirmPopUp.close(); })
+btnCancel.addEventListener("click", () => { confirmPopUp.close(); });
+
+btnCloseFilters.addEventListener("click", () => filterModal.close());
+btnCancelFilters.addEventListener("click", () => filterModal.close());
 
 for (const btn of btnsCancel) {
     btn.addEventListener("click", () => { popUp.close(); });
 }
+
+btnFilter.addEventListener("click", () => {
+  filterCategory.value = activeFilters.categoria;
+  sortColumn.value = activeFilters.coluna;
+  sortDirection.value = activeFilters.direcao;
+  filterModal.showModal();
+});
+
+filterForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  activeFilters = {
+    categoria: filterCategory.value,
+    coluna: sortColumn.value,
+    direcao: sortDirection.value,
+  };
+  const hasCustomFilter =
+    Boolean(activeFilters.categoria) ||
+    activeFilters.coluna !== "codigo" ||
+    activeFilters.direcao !== "asc";
+    btnFilter.classList.toggle("is-active", hasCustomFilter);
+    filterModal.close();
+    filterList();
+});
 
 searchBar.addEventListener("input", searchList);
 
@@ -86,15 +127,8 @@ function updateList(list) {
     // esvazia a tabela
     listElement.innerHTML = "";
 
-    // ordena pelo codigo, mas só a parte numerica, definir regra para o cod depois
-    list.sort((a, b) => {
-        const numA = Number(String(a.codigo ?? "").match(/\d+/)?.[0] ?? 0);
-        const numB = Number(String(b.codigo ?? "").match(/\d+/)?.[0] ?? 0);
-        return numA - numB; // crescente: PRD001, PRD002, PRD010
-    });
-
     for (let i = 0; i < list.length; i++) {
-        let linha = document.createElement("tr");
+        let row = document.createElement("tr");
         let product = list[i];
         
         // cria os elementos
@@ -113,19 +147,28 @@ function updateList(list) {
         estoque.textContent = product.estoque;
         
         // organiza tudo na tabela
-        listElement.appendChild(linha);
-        linha.appendChild(codigo);
-        linha.appendChild(nome);
-        linha.appendChild(categoria);
-        linha.appendChild(preco);
-        linha.appendChild(estoque);
-        linha.appendChild(actions);
+        listElement.appendChild(row);
+        row.appendChild(codigo);
+        row.appendChild(nome);
+        row.appendChild(categoria);
+        row.appendChild(preco);
+        row.appendChild(estoque);
+        row.appendChild(actions);
+
+        if (product.estoque == 0) {
+            row.style.backgroundColor = "var(--danger-hover-bg)";
+        }
 
         // td.div.button (edit = first child / remove = last child)
         // aqui usei o data-id invés do id, pois se não teriam dois elementos com o mesmo id 
         actions.firstElementChild.firstElementChild.dataset.id = String(product.id);
         actions.firstElementChild.lastElementChild.dataset.id = String(product.id);
     }
+    
+    // atribui valor ao totalizador
+    total.textContent = `Valor Total do Estoque: ${list.reduce((acc, product) => {
+        return acc + (product.preco * product.estoque); 
+    }, 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
 
     // adiciona a função de editar e excluir nos botões
     for (let i = 0; i < btnsEdit.length; i++) {
@@ -134,7 +177,6 @@ function updateList(list) {
     }
     for (let i = 0; i < btnsDelete.length; i++) {
         const btn = btnsDelete[i];
-        // btn.addEventListener("click", () => deleteProduct(btn.id));
         btn.addEventListener("click", () => showConfirm(btn.dataset.id));
     }
 
@@ -355,4 +397,55 @@ function searchList() {
 
 function filterList() {
     // desafio extra: colocar filtro por categoria
+    let filteredList;
+    if(activeFilters.categoria != "Todas" && activeFilters.categoria != "") {
+        filteredList = list.filter(product => product.categoria.toLowerCase() == activeFilters.categoria.toLowerCase())
+    } else {
+        filteredList = list;
+    }
+    
+
+    orderList(filteredList);
+}
+
+function orderList(actualList) {
+    const factor = activeFilters.direcao === "desc" ? -1 : 1; // verifica se tá em crescente ou decrescente
+
+    const sorted = [...actualList].sort((a, b) => {
+        let result = 0;
+
+        switch (activeFilters.coluna) { // switch com ordenação a partir de cada coluna
+            case "descricao": {
+                const nameA = String(a.descricao ?? "");
+                const nameB = String(b.descricao ?? "");
+                result = nameA.localeCompare(nameB, "pt-BR", { sensitivity: "base" });
+                break;
+            }
+            case "categoria": {
+                const catA = String(a.categoria ?? "");
+                const catB = String(b.categoria ?? "");
+                result = catA.localeCompare(catB, "pt-BR", { sensitivity: "base" });
+                break;
+            }
+            case "preco": {
+                result = (Number(a.preco) || 0) - (Number(b.preco) || 0);
+                break; // (|| 0) pra não dar erro em injeções manuais (NaN, undefined, null...)
+            }
+            case "estoque": {
+                result = (Number(a.estoque) || 0) - (Number(b.estoque) || 0);
+                break;
+            }
+            default: { // codigo
+                const codA = Number(String(a.codigo ?? "").match(/\d+/)?.[0] ?? 0);
+                const codB = Number(String(b.codigo ?? "").match(/\d+/)?.[0] ?? 0);
+                result = codA - codB;
+                break;
+            }
+        }
+
+        return result * factor;
+    });
+
+
+    updateList(sorted);
 }

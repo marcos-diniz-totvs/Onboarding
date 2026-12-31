@@ -14,7 +14,7 @@
       "descricao": "Feijão carioca 1kg",
       "categoria": "Alimentos",
       "preco": 8.49,
-      "estoque": 0
+      "estoque": 10
     },
     {
       "id": "3",
@@ -45,7 +45,7 @@
       "descricao": "Café torrado 500g",
       "categoria": "Alimentos",
       "preco": 19.9,
-      "estoque": 15,
+      "estoque": 20,
       "id": "nD5YoU2Rgg4"
     }
   ],

@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Catálogo de Produtos</title>
     <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
     <main class="container">
+        <header>
+            <h1 id="total">Valor Total do Estoque: R$ 100,00</h1>
+        </header>
         <section class="card" aria-label="Gerenciamento de produtos">
             <header class="toolbar">
                 <button type="button" class="icon-btn" id="btn-filtro" title="Filtro" aria-label="Abrir filtros">
@@ -123,6 +128,51 @@
             </div>
         </form>
     </dialog>
+    <dialog id="modal-filtros" class="modal" aria-labelledby="modal-filtros-titulo">
+        <form class="modal-card" id="form-filtros">
+            <div class="modal-header">
+                <h2 id="modal-filtros-titulo">Filtros e ordenação</h2>
+                <button type="button" class="icon-btn" id="btn-fechar-filtros" aria-label="Fechar">✕</button>
+            </div>
+            <div class="modal-body">
+                <label for="filtro-categoria">
+                    Categoria
+                    <select id="filtro-categoria" name="categoria">
+                        <option value="Todas">Todas as categorias</option>
+                        <option value="Alimentos">Alimentos</option>
+                        <option value="Bebidas">Bebidas</option>
+                        <option value="Limpeza">Limpeza</option>
+                        <option value="Higiene">Higiene</option>
+                    </select>
+                </label>
+                <div class="modal-row">
+                    <label for="ordenar-coluna">
+                        Ordenar por
+                        <select id="ordenar-coluna" name="coluna">
+                            <option value="codigo">Código</option>
+                            <option value="descricao">Nome</option>
+                            <option value="categoria">Categoria</option>
+                            <option value="preco">Preço</option>
+                            <option value="estoque">Estoque</option>
+                        </select>
+                    </label>
+                    <label for="ordenar-direcao">
+                        Direção
+                        <select id="ordenar-direcao" name="direcao">
+                            <option value="asc">Crescente (A–Z / 0–9)</option>
+                            <option value="desc">Decrescente (Z–A / 9–0)</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer modal-footer--spread">
+                <div class="modal-footer-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-cancelar-filtros">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-aplicar-filtros">Aplicar</button>
+                </div>
+            </div>
+        </form>
+    </dialog>
     <dialog id="modal-confirm" class="modal" aria-labelledby="modal-confirm-title">
         <div class="modal-confirm">
             <div class="modal-confirm-header">
@@ -130,8 +180,8 @@
                 <p class="modal-description">Essa ação não poderá ser desfeita.</p>
             </div>
             <div class="modal-actions">
-                <button type="button" id="cancel-button" class="action-btn action-btn--cancel" aria-label="Cancelar exclusão"
-                    title="Cancelar">
+                <button type="button" id="cancel-button" class="action-btn action-btn--cancel"
+                    aria-label="Cancelar exclusão" title="Cancelar">
                     <!-- SVG X -->
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
@@ -140,8 +190,8 @@
                         <path d="m6 6 12 12" />
                     </svg>
                 </button>
-                <button type="button" id="confirm-button" class="action-btn action-btn--confirm" aria-label="Confirmar exclusão"
-                    title="Confirmar">
+                <button type="button" id="confirm-button" class="action-btn action-btn--confirm"
+                    aria-label="Confirmar exclusão" title="Confirmar">
                     <!-- SVG Check -->
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
@@ -154,4 +204,5 @@
     </dialog>
     <script src="app.js"></script>
 </body>
+
 </html>
